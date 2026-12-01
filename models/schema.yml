@@ -1,0 +1,98 @@
+
+
+version: 2
+
+models:
+
+  - name: stg_accounts
+    description: "Cleaned and standardized CloudDesk account records."
+    columns:
+      - name: account_id
+        description: "Unique identifier for each customer account."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_subscriptions
+    description: "Cleaned subscription records."
+    columns:
+      - name: subscription_id
+        description: "Unique identifier for each subscription."
+        tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: >
+          Subscription status standardized to lowercase.
+          Only active and churned subscriptions are permitted.
+        tests:
+          - accepted_values:
+              values: ['active', 'churned']
+
+  - name: stg_users
+    description: "Cleaned CloudDesk user records."
+    columns:
+      - name: user_id
+        description: "Unique identifier for each user."
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_tickets
+    description: "Cleaned customer support ticket records."
+    columns:
+      - name: ticket_id
+        description: "Unique identifier for each support ticket."
+        tests:
+          - unique
+          - not_null
+
+  - name: int_tickets_enriched
+    description: >
+      Intermediate model joining tickets with account information
+      and calculating ticket resolution time.
+
+  - name: fct_tickets
+    description: >
+      Central ticket fact table with one row per support ticket.
+    columns:
+      - name: ticket_id
+        description: >
+          Unique ticket identifier. Duplicates would inflate
+          ticket volume and support performance metrics.
+        tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: >
+          Account associated with each ticket. Invalid account
+          references would break account-level reporting.
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_account')
+              field: account_id
+
+  - name: dim_account
+    description: >
+      Account dimension containing descriptive customer information.
+    columns:
+      - name: account_id
+        description: "Unique customer account identifier."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: >
+      Date dimension supporting reporting by day, month,
+      quarter and year.
+
+snapshots:
+
+  - name: subscriptions_snapshot
+    description: >
+      Type 2 subscription history snapshot tracking changes
+      in plan, seats and monthly recurring revenue.

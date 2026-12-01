@@ -1,0 +1,21 @@
+
+version: 2
+
+sources:
+  - name: clouddesk
+    description: "Raw source data for the CloudDesk SaaS business."
+    database: LAB_DB
+    schema: RAW
+
+    tables:
+      - name: ACCOUNTS
+        description: "Raw account master records."
+
+      - name: SUBSCRIPTIONS
+        description: "Raw customer subscription records."
+
+      - name: USERS
+        description: "Raw user records."
+
+      - name: TICKETS
+        description: "Raw customer support ticket records."

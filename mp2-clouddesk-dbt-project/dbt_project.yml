@@ -1,0 +1,19 @@
+name: mp2_clouddesk
+version: 1.0.0
+config-version: 2
+profile: mp2_clouddesk
+model-paths:
+  - models
+analysis-paths:
+  - analyses
+test-paths:
+  - tests
+seed-paths:
+  - seeds
+macro-paths:
+  - macros
+snapshot-paths:
+  - snapshots
+models:
+  mp2_clouddesk:
+    +materialized: view
